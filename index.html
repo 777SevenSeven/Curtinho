@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Descubra quanto tempo você levaria para terminar sua série, dorama ou anime favorito. Calcule sua maratona com o CEP.">
+
+    <title>CURTINHO | Calcule o tempo da sua maratona</title>
+
+    <script src="js/theme.js"></script>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Pré-conexão para carregar mais rápido -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Importação das fontes -->
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@600&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="border-bottom">
+        <nav class="navbar navbar-expand-lg bg-white">
+            <div class="container">
+
+                <a href="#" class="navbar-brand d-inline-flex align-items-center gap-2 fw-bold fs-3 logo-cep">
+                    <!-- Ícone do Sofá à esquerda -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 190" width="44" height="32"
+                        class="flex-shrink-0">
+                        <!-- Pés -->
+                        <path d="M 38 148 L 43 172 L 56 172 L 60 148 Z" fill="#6E3B28" stroke="#3D1E13" stroke-width="3"
+                            stroke-linejoin="round" />
+                        <path d="M 200 148 L 204 172 L 217 172 L 222 148 Z" fill="#6E3B28" stroke="#3D1E13"
+                            stroke-width="3" stroke-linejoin="round" />
+
+                        <!-- Encostos -->
+                        <rect x="28" y="15" width="102" height="88" rx="22" fill="#A63A2B" stroke="#591911"
+                            stroke-width="4" />
+                        <path d="M 44 23 L 114 23" stroke="#C95949" stroke-width="4" stroke-linecap="round" />
+                        <rect x="130" y="15" width="102" height="88" rx="22" fill="#A63A2B" stroke="#591911"
+                            stroke-width="4" />
+                        <path d="M 146 23 L 216 23" stroke="#C95949" stroke-width="4" stroke-linecap="round" />
+
+                        <!-- Capitonê -->
+                        <circle cx="62" cy="56" r="3.5" fill="#591911" />
+                        <circle cx="96" cy="56" r="3.5" fill="#591911" />
+                        <circle cx="164" cy="56" r="3.5" fill="#591911" />
+                        <circle cx="198" cy="56" r="3.5" fill="#591911" />
+
+                        <!-- Assentos e Base -->
+                        <rect x="30" y="92" width="100" height="34" rx="12" fill="#BA4332" stroke="#591911"
+                            stroke-width="4" />
+                        <rect x="130" y="92" width="100" height="34" rx="12" fill="#BA4332" stroke="#591911"
+                            stroke-width="4" />
+                        <rect x="26" y="122" width="208" height="26" rx="8" fill="#8C2D20" stroke="#591911"
+                            stroke-width="4" />
+
+                        <!-- Braços -->
+                        <path
+                            d="M 34 72 C 8 72, 4 102, 16 118 L 16 142 C 16 146, 20 148, 25 148 L 40 148 L 40 85 C 40 77, 38 72, 34 72 Z"
+                            fill="#A63A2B" stroke="#591911" stroke-width="4" stroke-linejoin="round" />
+                        <circle cx="24" cy="92" r="11" fill="#BA4332" stroke="#591911" stroke-width="3.5" />
+                        <path
+                            d="M 226 72 C 252 72, 256 102, 244 118 L 244 142 C 244 146, 240 148, 235 148 L 220 148 L 220 85 C 220 77, 222 72, 226 72 Z"
+                            fill="#A63A2B" stroke="#591911" stroke-width="4" stroke-linejoin="round" />
+                        <circle cx="236" cy="92" r="11" fill="#BA4332" stroke="#591911" stroke-width="3.5" />
+                    </svg>
+
+                    <!-- Letras e Pontos separados em spans -->
+                    <span class="cep-texto">
+                        <span class="logo">CURTINHO</span>
+                    </span>
+                </a>
+
+                <div class="navbar-actions d-flex align-items-center gap-2 ms-auto">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false"
+                        aria-label="Abrir menu">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema de cores"
+                        aria-pressed="false" title="Ativar modo escuro">
+                        <svg class="theme-icon theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="22"
+                            height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+                        </svg>
+                        <svg class="theme-icon theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="22"
+                            height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <circle cx="12" cy="12" r="4" />
+                            <path
+                                d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                        <li class="nav-item">
+                            <a href="#calculadora" class="nav-link">Calcular duração</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Categorias
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+                                <li><a class="dropdown-item" href="#animes">Animes</a></li>
+                                <li><a class="dropdown-item" href="#series">Séries</a></li>
+                                <li><a class="dropdown-item" href="#doramas">Doramas</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="#sobre" class="nav-link">Sobre</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <main>
+
+
+
+        <!-- HERO / CALCULADORA -->
+        <section class="hero-section px-4 py-5 text-center" id="calculadora">
+
+            <div class="container py-4 hero-content">
+
+                <div class="hero-content-panel">
+
+                    <h1 class="display-4 fw-bold text-white">
+                        CURTINHO
+                    </h1>
+
+                    <div class="col-lg-7 mx-auto">
+
+                        <p class="lead mb-4 text-white">
+                        Descubra quanto tempo você levaria para terminar
+                        aquela série, dorama ou anime que está querendo assistir.
+                        </p>
+
+                        <form class="series-search-form d-flex flex-column flex-sm-row gap-2 mx-auto"
+                            id="seriesSearchForm" style="max-width: 600px;">
+                            <div class="series-search-control">
+                                <input type="search" class="form-control form-control-lg" id="seriesSearchInput"
+                                    placeholder="Qual título você quer calcular?"
+                                    aria-label="Buscar um título para calcular sua duração" role="combobox"
+                                    aria-autocomplete="list" aria-expanded="false"
+                                    aria-controls="seriesSearchSuggestions" aria-haspopup="listbox"
+                                    autocomplete="off">
+                                <div class="series-search-suggestions" id="seriesSearchSuggestions"
+                                    role="listbox" aria-label="Resultados da busca" hidden></div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg text-nowrap"
+                                id="seriesSearchSubmit" disabled>
+                                Calcular meu tempo
+                            </button>
+                        </form>
+                        <p class="series-search-status small mt-2 mb-0" id="seriesSearchStatus"
+                            aria-live="polite"></p>
+                        <div class="series-search-preview mx-auto mt-3" id="seriesSearchPreview"
+                            aria-live="polite" hidden></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INDICADOR PARA EXPLORAR O RESTANTE DO SITE -->
+            <a href="#descobrir" class="hero-scroll-indicator">
+                <span>Quer explorar outras histórias?</span>
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+
+                    <path d="m6 9 6 6 6-6" />
+                </svg>
+            </a>
+
+        </section>
+
+
+        <!-- DESCOBERTA E COLEÇÕES -->
+        <section id="descobrir" class="container py-5">
+
+            <div class="text-center mb-5">
+
+                <h2 class="fw-bold">
+                    Já sabe o que quer assistir?
+                </h2>
+
+                <p class="text-body-secondary">
+                    Explore séries, doramas e animes. Descubra a duração total
+                    e calcule quanto tempo levaria para assistir no seu ritmo.
+                </p>
+
+            </div>
+
+
+            <!-- GRADE DAS DUAS PRIMEIRAS COLEÇÕES -->
+            <div class="row row-cols-1 row-cols-lg-2 g-5" id="colecoes">
+
+
+                <!-- COLEÇÃO 1 -->
+                <div class="col">
+
+                    <section class="collection-block" id="series">
+
+                        <div class="collection-heading mb-3">
+
+                            <div>
+                                <h3 class="h5 fw-bold mb-1">
+                                    O que todo mundo está assistindo em 2026!
+                                </h3>
+
+                                <p class="small text-body-secondary mb-0">
+                                    Veja a duração das séries que estão em alta e descubra quanto tempo
+                                    você precisaria para acompanhá-las.
+                                </p>
+                            </div>
+
+                            <a href="#" class="collection-link text-nowrap">
+                                Ver todas
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                    <path d="M5 12h14" />
+                                    <path d="m12 5 7 7-7 7" />
+                                </svg>
+                            </a>
+
+                        </div>
+
+
+                        <div class="row row-cols-2 series-grid gy-2">
+
+                            <!-- Stranger Things -->
+                            <div class="col">
+                                <article class="card h-100 series-card">
+
+                                    <img src="https://image.tmdb.org/t/p/w500/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg"
+                                        class="card-img-top series-poster" alt="Pôster de Stranger Things">
+
+                                    <div class="card-body p-2 p-md-3">
+
+                                        <div class="mb-2">
+                                            <span class="badge text-bg-success">
+                                                #1 em destaque
+                                            </span>
+                                        </div>
+
+                                        <h5 class="card-title fs-6 fw-bold">
+                                            Stranger Things
+                                        </h5>
+
+                                        <p class="card-subtitle small text-body-secondary mb-2">
+                                            5 temporadas · 42 episódios
+                                        </p>
+
+                                        <p class="fw-semibold small mb-0">
+                                            Duração a consultar
+                                        </p>
+                                    </div>
+
+                                </article>
+                            </div>
+
+
+                            <!-- Breaking Bad -->
+                            <div class="col">
+                                <article class="card h-100 series-card">
+
+                                    <img src="https://image.tmdb.org/t/p/w500/ztkUQFLlC19CCMYHW9o1zWhJRNq.jpg"
+                                        class="card-img-top series-poster" alt="Pôster de Breaking Bad">
+
+                                    <div class="card-body p-2 p-md-3">
+
+                                        <div class="mb-2">
+                                            <span class="badge text-bg-success">
+                                                ↑ #3 no ranking
+                                            </span>
+
+                                            <span class="badge text-bg-light text-dark border">
+                                                Era #5
+                                            </span>
+                                        </div>
+
+                                        <h5 class="card-title fs-6 fw-bold">
+                                            Breaking Bad
+                                        </h5>
+
+                                        <p class="small text-body-secondary mb-2">
+                                            5 temporadas · 62 episódios
+                                        </p>
+
+                                        <p class="fw-semibold small mb-0">
+                                            Duração a consultar
+                                        </p>
+                                    </div>
+
+                                </article>
+                            </div>
+
+
+                            <!-- The Last of Us -->
+                            <div class="col">
+                                <article class="card h-100 series-card">
+
+                                    <img src="https://image.tmdb.org/t/p/w500/uKvVjHNqB5VmOrdxqAt2F7J78ED.jpg"
+                                        class="card-img-top series-poster" alt="Pôster de The Last of Us">
+
+                                    <div class="card-body p-2 p-md-3">
+
+                                        <div class="mb-2">
+                                            <span class="badge text-bg-primary">
+                                                Em destaque
+                                            </span>
+                                        </div>
+
+                                        <h5 class="card-title fs-6 fw-bold">
+                                            The Last of Us
+                                        </h5>
+
+                                        <p class="small text-body-secondary mb-2">
+                                            2 temporadas · 14 episódios
+                                        </p>
+
+                                        <p class="fw-semibold small mb-0">
+                                            Duração a consultar
+                                        </p>
+                                    </div>
+
+                                </article>
+                            </div>
+
+
+                            <!-- The Boys -->
+                            <div class="col">
+                                <article class="card h-100 series-card">
+
+                                    <img src="https://image.tmdb.org/t/p/w500/stTEycfG9928HYGEISBFaG1ngjM.jpg"
+                                        class="card-img-top series-poster" alt="Pôster de The Boys">
+
+                                    <div class="card-body p-2 p-md-3">
+
+                                        <div class="mb-2">
+                                            <span class="badge text-bg-secondary">
+                                                Top 10
+                                            </span>
+
+                                            <span class="badge text-bg-light text-dark border">
+                                                5 semanas
+                                            </span>
+                                        </div>
+
+                                        <h5 class="card-title fs-6 fw-bold">
+                                            The Boys
+                                        </h5>
+
+                                        <p class="small text-body-secondary mb-2">
+                                            5 temporadas · episódios disponíveis
+                                        </p>
+
+                                        <p class="fw-semibold small mb-0">
+                                            Duração a consultar
+                                        </p>
+                                    </div>
+
+                                </article>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- COLEÇÃO 2 -->
+                <div class="col">
+
+                    <section class="collection-block">
+
+                        <div class="collection-heading mb-3">
+
+                            <div>
+                                <h3 class="h5 fw-bold mb-1">
+                                    Carros-chefe dos serviços de streaming
+                                </h3>
+
+                                <p class="small text-body-secondary mb-0">
+                                    Consulte a duração de séries populares de cada plataforma
+                                    e planeje sua próxima maratona.
+                                </p>
+                            </div>
+
+                            <a href="#" class="collection-link text-nowrap">
+                                Ver todas
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                    <path d="M5 12h14" />
+                                    <path d="m12 5 7 7-7 7" />
+                                </svg>
+                            </a>
+
+                        </div>
+
+
+                        <div class="row row-cols-2 series-grid gy-2">
+
+                            <!-- Stranger Things -->
+                            <div class="col">
+                                <article class="card h-100 series-card">
+
+                                    <img src="https://image.tmdb.org/t/p/w500/56v2KjBlU4XaOv9rVYEQypROD7P.jpg"
+                                        class="card-img-top series-poster" alt="Pôster de Stranger Things">
+
+                                    <div class="card-body p-2 p-md-3">
+                                        <span class="badge text-bg-danger mb-2">Netflix</span>
+
+                                        <h5 class="card-title fs-6 fw-bold">
+                                            Stranger Things
+                                        </h5>
+
+                                        <p class="small text-body-secondary mb-2">
+                                            5 temporadas
+                                        </p>
+
+                                        <p class="fw-semibold small mb-0">
+                                            Duração a consultar
+                                        </p>
+                                    </div>
+
+                                </article>
+                            </div>
+
+
+                            <!-- The Boys -->
+                            <div class="col">
+                                <article class="card h-100 series-card">
+
+                                    <img src="https://image.tmdb.org/t/p/w500/stTEycfG9928HYGEISBFaG1ngjM.jpg"
+                                        class="card-img-top series-poster" alt="Pôster de The Boys">
+
+                                    <div class="card-body p-2 p-md-3">
+                                        <span class="badge text-bg-warning mb-2">Prime Video</span>
+
+                                        <h5 class="card-title fs-6 fw-bold">
+                                            The Boys
+                                        </h5>
+
+                                        <p class="small text-body-secondary mb-2">
+                                            5 temporadas
+                                        </p>
+
+                                        <p class="fw-semibold small mb-0">
+                                            Duração a consultar
+                                        </p>
+                                    </div>
+
+                                </article>
+                            </div>
+
+
+                            <!-- The Mandalorian -->
+                            <div class="col">
+                                <article class="card h-100 series-card">
+
+                                    <img src="https://image.tmdb.org/t/p/w500/sWgBv7LV2PRoQgkxwlibdGXKz1S.jpg"
+                                        class="card-img-top series-poster" alt="Pôster de The Mandalorian">
+
+                                    <div class="card-body p-2 p-md-3">
+                                        <span class="badge text-bg-primary mb-2">Disney+</span>
+
+                                        <h5 class="card-title fs-6 fw-bold">
+                                            The Mandalorian
+                                        </h5>
+
+                                        <p class="small text-body-secondary mb-2">
+                                            3 temporadas
+                                        </p>
+
+                                        <p class="fw-semibold small mb-0">
+                                            Duração a consultar
+                                        </p>
+                                    </div>
+
+                                </article>
+                            </div>
+
+
+                            <!-- The Last of Us -->
+                            <div class="col">
+                                <article class="card h-100 series-card">
+
+                                    <img src="https://image.tmdb.org/t/p/w500/uKvVjHNqB5VmOrdxqAt2F7J78ED.jpg"
+                                        class="card-img-top series-poster" alt="Pôster de The Last of Us">
+
+                                    <div class="card-body p-2 p-md-3">
+                                        <span class="badge text-bg-dark mb-2">Max</span>
+
+                                        <h5 class="card-title fs-6 fw-bold">
+                                            The Last of Us
+                                        </h5>
+
+                                        <p class="small text-body-secondary mb-2">
+                                            2 temporadas
+                                        </p>
+
+                                        <p class="fw-semibold small mb-0">
+                                            Duração a consultar
+                                        </p>
+                                    </div>
+
+                                </article>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+
+            <!-- COLEÇÃO 3: LINHA INDEPENDENTE -->
+            <div class="row collection-row">
+
+                <div class="col-12">
+
+                    <section class="collection-block">
+
+                        <div class="collection-heading mb-3">
+
+                            <div>
+                                <h3 class="h5 fw-bold mb-1">
+                                    Cabe no meu fim de semana?
+                                </h3>
+
+                                <p class="small text-body-secondary mb-0">
+                                    Compare séries de menor duração e veja quanto tempo
+                                    você precisaria reservar para assisti-las.
+                                </p>
+                            </div>
+
+                            <a href="#" class="collection-link text-nowrap">
+                                Ver todas
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                    <path d="M5 12h14" />
+                                    <path d="m12 5 7 7-7 7" />
+                                </svg>
+                            </a>
+
+                        </div>
+
+
+                        <div class="row row-cols-2 row-cols-lg-6 series-grid gy-2">
+
+                            <!-- Band of Brothers -->
+                            <div class="col">
+                                <article class="card h-100 series-card">
+
+                                    <img src="https://image.tmdb.org/t/p/w500/zReOJYste13Qq3T3B5OyXPWjv1O.jpg"
+                                        class="card-img-top series-poster" alt="Pôster de Band of Brothers">
+
+                                    <div class="card-body p-2 p-md-3">
+
+                                        <span class="badge text-bg-success mb-2">
+                                            1 dia de maratona
+                                        </span>
+
+                                        <h5 class="card-title fs-6 fw-bold">
+                                            Band of Brothers
+                                        </h5>
+
+                                        <p class="small text-body-secondary mb-2">
+                                            1 temporada · 10 episódios
+                                        </p>
+
+                                        <p class="fw-semibold small mb-0">
+                                            10h
+                                        </p>
+
+                                    </div>
+
+                                </article>
+                            </div>
+
+
+                            <!-- Ruptura -->
+                            <div class="col">
+                                <article class="card h-100 series-card">
+
+                                    <img src="https://image.tmdb.org/t/p/w500/lFf6LLrQjYldcZItzOkGmMMigP7.jpg"
+                                        class="card-img-top series-poster" alt="Pôster de Ruptura">
+
+                                    <div class="card-body p-2 p-md-3">
+
+                                        <span class="badge text-bg-success mb-2">
+                                            1 dia de maratona
+                                        </span>
+
+                                        <h5 class="card-title fs-6 fw-bold">
+                                            Ruptura
+                                        </h5>
+
+                                        <p class="small text-body-secondary mb-2">
+                                            2 temporadas · 19 episódios
+                                        </p>
+
+                                        <p class="fw-semibold small mb-0">
+                                            9h 30min
+                                        </p>
+
+                                    </div>
+
+                                </article>
+                            </div>
+
+
+                            <!-- Wandinha -->
+                            <div class="col">
+                                <article class="card h-100 series-card">
+
+                                    <img src="https://image.tmdb.org/t/p/w500/9PFonBhy4cQy7Jz20NpMygczOkv.jpg"
+                                        class="card-img-top series-poster" alt="Pôster de Wandinha">
+
+                                    <div class="card-body p-2 p-md-3">
+
+                                        <span class="badge text-bg-secondary mb-2">
+                                            Duração pendente
+                                        </span>
+
+                                        <h5 class="card-title fs-6 fw-bold">
+                                            Wandinha
+                                        </h5>
+
+                                        <p class="small text-body-secondary mb-2">
+                                            2 temporadas · 16 episódios
+                                        </p>
+
+                                        <p class="fw-semibold small mb-0">
+                                            Duração a consultar
+                                        </p>
+
+                                    </div>
+
+                                </article>
+                            </div>
+
+
+                            <!-- Round 6 -->
+                            <div class="col">
+                                <article class="card h-100 series-card">
+
+                                    <img src="https://image.tmdb.org/t/p/w500/1QdXdRYfktUSONkl1oD5gc6Be0s.jpg"
+                                        class="card-img-top series-poster" alt="Pôster de Round 6">
+
+                                    <div class="card-body p-2 p-md-3">
+
+                                        <span class="badge text-bg-primary mb-2">
+                                            2 dias de maratona
+                                        </span>
+
+                                        <h5 class="card-title fs-6 fw-bold">
+                                            Round 6
+                                        </h5>
+
+                                        <p class="small text-body-secondary mb-2">
+                                            3 temporadas · 16 episódios
+                                        </p>
+
+                                        <p class="fw-semibold small mb-0">
+                                            14h
+                                        </p>
+
+                                    </div>
+
+                                </article>
+                            </div>
+
+                            <!-- Chernobyl -->
+                            <div class="col">
+                                <article class="card h-100 series-card">
+                                    <img src="https://image.tmdb.org/t/p/w500/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg"
+                                        class="card-img-top series-poster" alt="Pôster de Chernobyl" loading="lazy">
+                                    <div class="card-body p-2 p-md-3">
+                                        <span class="badge text-bg-success mb-2">1 dia de maratona</span>
+                                        <h5 class="card-title fs-6 fw-bold">Chernobyl</h5>
+                                        <p class="small text-body-secondary mb-2">1 temporada · 5 episódios</p>
+                                        <p class="fw-semibold small mb-0">Aproximadamente 5h</p>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <!-- O Gambito da Rainha -->
+                            <div class="col">
+                                <article class="card h-100 series-card">
+                                    <img src="https://image.tmdb.org/t/p/w500/ubWpLTkwcms5PfZJMFZkNXVYXqJ.jpg"
+                                        class="card-img-top series-poster" alt="Pôster de O Gambito da Rainha"
+                                        loading="lazy">
+                                    <div class="card-body p-2 p-md-3">
+                                        <span class="badge text-bg-success mb-2">1 dia de maratona</span>
+                                        <h5 class="card-title fs-6 fw-bold">O Gambito da Rainha</h5>
+                                        <p class="small text-body-secondary mb-2">1 minissérie · 7 episódios</p>
+                                        <p class="fw-semibold small mb-0">Aproximadamente 6h 30min</p>
+                                    </div>
+                                </article>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+
+        <!-- COLEÇÃO 4: DORAMAS -->
+        <div class="row collection-row">
+
+            <div class="col-12">
+
+                <section class="collection-block" id="doramas">
+
+                    <div class="collection-heading mb-3">
+
+                        <div>
+                            <h3 class="h5 fw-bold mb-1">
+                                Doramas
+                            </h3>
+
+                            <p class="small text-body-secondary mb-0">
+                                Consulte a duração dos doramas e descubra quanto
+                                tempo levaria para assistir às suas histórias favoritas.
+                            </p>
+                        </div>
+
+                        <a href="#" class="collection-link text-nowrap">
+                            Ver todos
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
+                        </a>
+
+                    </div>
+
+                    <div class="row row-cols-2 row-cols-lg-6 series-grid gy-2">
+
+                        <!-- Pousando no Amor -->
+                        <div class="col">
+                            <article class="card h-100 series-card">
+                                <img src="https://image.tmdb.org/t/p/w500/sLBtmtaqrngZegQwbnL2fSzzTBJ.jpg"
+                                    class="card-img-top series-poster" alt="Pôster de Pousando no Amor" loading="lazy">
+                                <div class="card-body p-2 p-md-3">
+                                    <span class="badge text-bg-danger mb-2">K-Drama</span>
+                                    <h5 class="card-title fs-6 fw-bold">Pousando no Amor</h5>
+                                    <p class="small text-body-secondary mb-2">1 temporada · 16 episódios</p>
+                                    <p class="fw-semibold small mb-0">Aproximadamente 22h</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Pretendente Surpresa -->
+                        <div class="col">
+                            <article class="card h-100 series-card">
+                                <img src="https://image.tmdb.org/t/p/w500/cCwOdavFOCPIyzsv1C2PsEFR7vN.jpg"
+                                    class="card-img-top series-poster" alt="Pôster de Pretendente Surpresa"
+                                    loading="lazy">
+                                <div class="card-body p-2 p-md-3">
+                                    <span class="badge text-bg-danger mb-2">K-Drama</span>
+                                    <h5 class="card-title fs-6 fw-bold">Pretendente Surpresa</h5>
+                                    <p class="small text-body-secondary mb-2">1 temporada · 12 episódios</p>
+                                    <p class="fw-semibold small mb-0">Aproximadamente 12h</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Goblin -->
+                        <div class="col">
+                            <article class="card h-100 series-card">
+                                <img src="https://image.tmdb.org/t/p/w500/uGj0VhydzfMiYXGdx0ps4pKpcN2.jpg"
+                                    class="card-img-top series-poster" alt="Pôster de Goblin" loading="lazy">
+                                <div class="card-body p-2 p-md-3">
+                                    <span class="badge text-bg-danger mb-2">K-Drama</span>
+                                    <h5 class="card-title fs-6 fw-bold">Goblin</h5>
+                                    <p class="small text-body-secondary mb-2">1 temporada · 16 episódios</p>
+                                    <p class="fw-semibold small mb-0">Aproximadamente 21h</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Uma Advogada Extraordinária -->
+                        <div class="col">
+                            <article class="card h-100 series-card">
+                                <img src="https://image.tmdb.org/t/p/w500/3KOjBpFIbdRa39ZETAnD1qA9acD.jpg"
+                                    class="card-img-top series-poster" alt="Pôster de Uma Advogada Extraordinária"
+                                    loading="lazy">
+                                <div class="card-body p-2 p-md-3">
+                                    <span class="badge text-bg-danger mb-2">K-Drama</span>
+                                    <h5 class="card-title fs-6 fw-bold">Uma Advogada Extraordinária</h5>
+                                    <p class="small text-body-secondary mb-2">1 temporada · 16 episódios</p>
+                                    <p class="fw-semibold small mb-0">Aproximadamente 19h</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Itaewon Class -->
+                        <div class="col">
+                            <article class="card h-100 series-card">
+                                <img src="https://image.tmdb.org/t/p/w500/qg7q0piY0fTt2enlIRHwKKRwNjS.jpg"
+                                    class="card-img-top series-poster" alt="Pôster de Itaewon Class" loading="lazy">
+                                <div class="card-body p-2 p-md-3">
+                                    <span class="badge text-bg-danger mb-2">K-Drama</span>
+                                    <h5 class="card-title fs-6 fw-bold">Itaewon Class</h5>
+                                    <p class="small text-body-secondary mb-2">1 temporada · 16 episódios</p>
+                                    <p class="fw-semibold small mb-0">Aproximadamente 18h</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Vincenzo -->
+                        <div class="col">
+                            <article class="card h-100 series-card">
+                                <img src="https://image.tmdb.org/t/p/w500/opMEH9JLmkYumUTJib321REvezr.jpg"
+                                    class="card-img-top series-poster" alt="Pôster de Vincenzo" loading="lazy">
+                                <div class="card-body p-2 p-md-3">
+                                    <span class="badge text-bg-danger mb-2">K-Drama</span>
+                                    <h5 class="card-title fs-6 fw-bold">Vincenzo</h5>
+                                    <p class="small text-body-secondary mb-2">1 temporada · 20 episódios</p>
+                                    <p class="fw-semibold small mb-0">Aproximadamente 26h</p>
+                                </div>
+                            </article>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        <!-- COLEÇÃO 5: ANIMES -->
+        <div class="row collection-row">
+
+            <div class="col-12">
+
+                <section class="collection-block" id="animes">
+
+                    <div class="collection-heading mb-3">
+
+                        <div>
+                            <h3 class="h5 fw-bold mb-1">
+                                Animes
+                            </h3>
+
+                            <p class="small text-body-secondary mb-0">
+                                Descubra a duração total dos animes e planeje
+                                sua próxima maratona no seu próprio ritmo.
+                            </p>
+                        </div>
+
+                        <a href="#" class="collection-link text-nowrap">
+                            Ver todos
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
+                        </a>
+
+                    </div>
+
+                    <div class="row row-cols-2 row-cols-lg-6 series-grid gy-2">
+
+                        <!-- Attack on Titan -->
+                        <div class="col">
+                            <article class="card h-100 series-card">
+                                <img src="https://image.tmdb.org/t/p/w500/8aMqmB5xSblsZc7bLMEhE28yHa2.jpg"
+                                    class="card-img-top series-poster" alt="Pôster de Attack on Titan" loading="lazy">
+                                <div class="card-body p-2 p-md-3">
+                                    <span class="badge text-bg-primary mb-2">Anime</span>
+                                    <h5 class="card-title fs-6 fw-bold">Attack on Titan</h5>
+                                    <p class="small text-body-secondary mb-2">4 temporadas · 94 episódios</p>
+                                    <p class="fw-semibold small mb-0">Aproximadamente 38h</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Death Note -->
+                        <div class="col">
+                            <article class="card h-100 series-card">
+                                <img src="https://image.tmdb.org/t/p/w500/mQABf5KFAMD0hLOdpFrthy00BCh.jpg"
+                                    class="card-img-top series-poster" alt="Pôster de Death Note" loading="lazy">
+                                <div class="card-body p-2 p-md-3">
+                                    <span class="badge text-bg-primary mb-2">Anime</span>
+                                    <h5 class="card-title fs-6 fw-bold">Death Note</h5>
+                                    <p class="small text-body-secondary mb-2">1 temporada · 37 episódios</p>
+                                    <p class="fw-semibold small mb-0">Aproximadamente 14h</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Demon Slayer -->
+                        <div class="col">
+                            <article class="card h-100 series-card">
+                                <img src="https://image.tmdb.org/t/p/w500/xUfRZu2mi8jH6SzQEJGP6tjBuYj.jpg"
+                                    class="card-img-top series-poster" alt="Pôster de Demon Slayer" loading="lazy">
+                                <div class="card-body p-2 p-md-3">
+                                    <span class="badge text-bg-primary mb-2">Anime</span>
+                                    <h5 class="card-title fs-6 fw-bold">Demon Slayer</h5>
+                                    <p class="small text-body-secondary mb-2">4 temporadas · 63 episódios</p>
+                                    <p class="fw-semibold small mb-0">Aproximadamente 25h</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- SPY x FAMILY -->
+                        <div class="col">
+                            <article class="card h-100 series-card">
+                                <img src="https://image.tmdb.org/t/p/w500/7NAvPYPAu7MeHwP8E9sn81PqsRh.jpg"
+                                    class="card-img-top series-poster" alt="Pôster de SPY x FAMILY" loading="lazy">
+                                <div class="card-body p-2 p-md-3">
+                                    <span class="badge text-bg-primary mb-2">Anime</span>
+                                    <h5 class="card-title fs-6 fw-bold">SPY x FAMILY</h5>
+                                    <p class="small text-body-secondary mb-2">3 temporadas · 50 episódios</p>
+                                    <p class="fw-semibold small mb-0">Aproximadamente 20h</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Fullmetal Alchemist: Brotherhood -->
+                        <div class="col">
+                            <article class="card h-100 series-card">
+                                <img src="https://image.tmdb.org/t/p/w500/5ZFUEOULaVml7pQuXxhpR2SmVUw.jpg"
+                                    class="card-img-top series-poster"
+                                    alt="Pôster de Fullmetal Alchemist: Brotherhood" loading="lazy">
+                                <div class="card-body p-2 p-md-3">
+                                    <span class="badge text-bg-primary mb-2">Anime</span>
+                                    <h5 class="card-title fs-6 fw-bold">Fullmetal Alchemist: Brotherhood</h5>
+                                    <p class="small text-body-secondary mb-2">1 temporada · 64 episódios</p>
+                                    <p class="fw-semibold small mb-0">Aproximadamente 26h</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Jujutsu Kaisen -->
+                        <div class="col">
+                            <article class="card h-100 series-card">
+                                <img src="https://image.tmdb.org/t/p/w500/8R1mMSC1gX1cg5ed7ns49JOEqw3.jpg"
+                                    class="card-img-top series-poster" alt="Pôster de Jujutsu Kaisen" loading="lazy">
+                                <div class="card-body p-2 p-md-3">
+                                    <span class="badge text-bg-primary mb-2">Anime</span>
+                                    <h5 class="card-title fs-6 fw-bold">Jujutsu Kaisen</h5>
+                                    <p class="small text-body-secondary mb-2">2 temporadas · 47 episódios</p>
+                                    <p class="fw-semibold small mb-0">Aproximadamente 19h</p>
+                                </div>
+                            </article>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+        </section>
+
+    </main>
+
+    <!-- MODAL DE ONBOARDING -->
+    <div class="modal fade onboarding-modal" id="onboardingModal" tabindex="-1" aria-labelledby="onboardingModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <form id="onboardingForm">
+                    <div class="modal-header">
+                        <div>
+                            <h1 class="modal-title fs-5 fw-bold" id="onboardingModalLabel">
+                                Vamos deixar o site mais útil? 🍿
+                            </h1>
+                            <p class="text-body-secondary mb-0 mt-2">
+                                Escolha serviços para personalizar suas sugestões.
+                            </p>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <fieldset class="streaming-fieldset" aria-describedby="streamingHelp">
+                            <legend class="streaming-legend">Em quais serviços você costuma assistir?</legend>
+                            <p class="small text-body-secondary mb-3" id="streamingHelp">
+                                Selecione todos os que utiliza. Esta etapa é opcional.
+                            </p>
+
+                            <div class="streaming-option-grid">
+                                <div class="streaming-option">
+                                    <input class="visually-hidden streaming-option-input" type="checkbox"
+                                        name="streaming" value="Netflix" id="streamingNetflix">
+                                    <label class="streaming-option-card" for="streamingNetflix">
+                                        <span class="streaming-option-logo-frame" aria-hidden="true">
+                                            <img class="streaming-option-logo"
+                                                src="https://cdn.simpleicons.org/netflix/E50914"
+                                                alt="" loading="lazy">
+                                        </span>
+                                        <span>Netflix</span>
+                                        <svg class="streaming-option-check" xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                            aria-hidden="true">
+                                            <path d="m5 12 4 4L19 6" />
+                                        </svg>
+                                    </label>
+                                </div>
+
+                                <div class="streaming-option">
+                                    <input class="visually-hidden streaming-option-input" type="checkbox"
+                                        name="streaming" value="Prime Video" id="streamingPrimeVideo">
+                                    <label class="streaming-option-card" for="streamingPrimeVideo">
+                                        <span class="streaming-option-logo-frame" aria-hidden="true">
+                                            <img class="streaming-option-logo"
+                                                src="https://upload.wikimedia.org/wikipedia/commons/1/11/Amazon_Prime_Video_logo.svg"
+                                                alt="" loading="lazy">
+                                        </span>
+                                        <span>Prime Video</span>
+                                        <svg class="streaming-option-check" xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                            aria-hidden="true">
+                                            <path d="m5 12 4 4L19 6" />
+                                        </svg>
+                                    </label>
+                                </div>
+
+                                <div class="streaming-option">
+                                    <input class="visually-hidden streaming-option-input" type="checkbox"
+                                        name="streaming" value="Disney+" id="streamingDisney">
+                                    <label class="streaming-option-card" for="streamingDisney">
+                                        <span class="streaming-option-logo-frame" aria-hidden="true">
+                                            <img class="streaming-option-logo"
+                                                src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg"
+                                                alt="" loading="lazy">
+                                        </span>
+                                        <span>Disney+</span>
+                                        <svg class="streaming-option-check" xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                            aria-hidden="true">
+                                            <path d="m5 12 4 4L19 6" />
+                                        </svg>
+                                    </label>
+                                </div>
+
+                                <div class="streaming-option">
+                                    <input class="visually-hidden streaming-option-input" type="checkbox"
+                                        name="streaming" value="Max" id="streamingMax">
+                                    <label class="streaming-option-card" for="streamingMax">
+                                        <span class="streaming-option-logo-frame" aria-hidden="true">
+                                            <img class="streaming-option-logo"
+                                                src="https://cdn.simpleicons.org/max/002BE7"
+                                                alt="" loading="lazy">
+                                        </span>
+                                        <span>Max</span>
+                                        <svg class="streaming-option-check" xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                            aria-hidden="true">
+                                            <path d="m5 12 4 4L19 6" />
+                                        </svg>
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <div class="form-check onboarding-decline mt-3">
+                            <input class="form-check-input" type="checkbox" id="naoInformar">
+                            <label class="form-check-label" for="naoInformar">Prefiro não informar</label>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">
+                            Salvar preferências
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="sobre">
+
+        <div class="container py-5">
+            <div class="border-top pt-4">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <h5 class="fw-bold">
+                        CURTINHO <!-- Ícone do Sofá à esquerda -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 190" width="44" height="32"
+                            class="flex-shrink-0">
+                            <!-- Pés -->
+                            <path d="M 38 148 L 43 172 L 56 172 L 60 148 Z" fill="#6E3B28" stroke="#3D1E13"
+                                stroke-width="3" stroke-linejoin="round" />
+                            <path d="M 200 148 L 204 172 L 217 172 L 222 148 Z" fill="#6E3B28" stroke="#3D1E13"
+                                stroke-width="3" stroke-linejoin="round" />
+
+                            <!-- Encostos -->
+                            <rect x="28" y="15" width="102" height="88" rx="22" fill="#A63A2B" stroke="#591911"
+                                stroke-width="4" />
+                            <path d="M 44 23 L 114 23" stroke="#C95949" stroke-width="4" stroke-linecap="round" />
+                            <rect x="130" y="15" width="102" height="88" rx="22" fill="#A63A2B" stroke="#591911"
+                                stroke-width="4" />
+                            <path d="M 146 23 L 216 23" stroke="#C95949" stroke-width="4" stroke-linecap="round" />
+
+                            <!-- Capitonê -->
+                            <circle cx="62" cy="56" r="3.5" fill="#591911" />
+                            <circle cx="96" cy="56" r="3.5" fill="#591911" />
+                            <circle cx="164" cy="56" r="3.5" fill="#591911" />
+                            <circle cx="198" cy="56" r="3.5" fill="#591911" />
+
+                            <!-- Assentos e Base -->
+                            <rect x="30" y="92" width="100" height="34" rx="12" fill="#BA4332" stroke="#591911"
+                                stroke-width="4" />
+                            <rect x="130" y="92" width="100" height="34" rx="12" fill="#BA4332" stroke="#591911"
+                                stroke-width="4" />
+                            <rect x="26" y="122" width="208" height="26" rx="8" fill="#8C2D20" stroke="#591911"
+                                stroke-width="4" />
+
+                            <!-- Braços -->
+                            <path
+                                d="M 34 72 C 8 72, 4 102, 16 118 L 16 142 C 16 146, 20 148, 25 148 L 40 148 L 40 85 C 40 77, 38 72, 34 72 Z"
+                                fill="#A63A2B" stroke="#591911" stroke-width="4" stroke-linejoin="round" />
+                            <circle cx="24" cy="92" r="11" fill="#BA4332" stroke="#591911" stroke-width="3.5" />
+                            <path
+                                d="M 226 72 C 252 72, 256 102, 244 118 L 244 142 C 244 146, 240 148, 235 148 L 220 148 L 220 85 C 220 77, 222 72, 226 72 Z"
+                                fill="#A63A2B" stroke="#591911" stroke-width="4" stroke-linejoin="round" />
+                            <circle cx="236" cy="92" r="11" fill="#BA4332" stroke="#591911" stroke-width="3.5" />
+                        </svg>
+                    </h5>
+
+                    <p class="text-body-secondary">
+                        Sua próxima maratona começa com uma pergunta:
+                        quanto tempo você tem?
+                    </p>
+
+                </div>
+
+
+                <div class="col-md-3 mb-3">
+
+                    <h6 class="fw-bold">Explore</h6>
+
+                    <ul class="nav flex-column">
+
+                        <li class="nav-item mb-2">
+                            <a href="#" class="nav-link p-0">
+                                Início
+                            </a>
+                        </li>
+
+                        <li class="nav-item mb-2">
+                            <a href="#descobrir" class="nav-link p-0">
+                                Descobrir séries, doramas e animes
+                            </a>
+                        </li>
+
+                        <li class="nav-item mb-2">
+                            <a href="#colecoes" class="nav-link p-0">
+                                Coleções
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="col-md-3 mb-3">
+
+                    <h6 class="fw-bold">Sobre o projeto</h6>
+
+                    <ul class="nav flex-column">
+
+                        <li class="nav-item mb-2">
+                            <a href="#sobre" class="nav-link p-0">
+                                Sobre o CEP
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="border-top pt-4 mt-4">
+
+                <p class="text-body-secondary mb-0">
+                    © 2026 CURTINHO. Todos os direitos reservados.
+                </p>
+
+                <div class="tmdb-attribution mt-3">
+                    <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer"
+                        aria-label="The Movie Database">
+                        <img src="https://cdn.simpleicons.org/themoviedatabase/01B4E4" alt="TMDB"
+                            loading="lazy">
+                    </a>
+                    <div>
+                        <p class="mb-1">
+                            Este site utiliza o TMDB e suas APIs, mas não é endossado, certificado nem aprovado pelo TMDB.
+                        </p>
+                        <p class="mb-0">
+                            Disponibilidade de streaming fornecida pela
+                            <a href="https://www.justwatch.com/" target="_blank" rel="noopener noreferrer">JustWatch</a>
+                            via TMDB.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            </div>
+        </div>
+
+    </footer>
+
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Voltar ao topo"
+        aria-hidden="true" title="Voltar ao topo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 19V5" />
+            <path d="m5 12 7-7 7 7" />
+        </svg>
+    </button>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/api-config.js"></script>
+    <script src="js/tmdb-api.js"></script>
+    <!-- UI Scripts -->
+    <script src="js/ui.js"></script>
+    <script src="js/series-search.js"></script>
+    <script src="js/series-catalog.js"></script>
+</body>
+
+</html>
