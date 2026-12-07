@@ -115,6 +115,10 @@
                             <a href="#calculadora" class="nav-link">Calcular duração</a>
                         </li>
 
+                        <li class="nav-item">
+                            <a href="pages/catalogo.html" class="nav-link">Catálogo</a>
+                        </li>
+
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button"
                                 data-bs-toggle="dropdown" aria-expanded="false">
@@ -124,6 +128,8 @@
                                 <li><a class="dropdown-item" href="#animes">Animes</a></li>
                                 <li><a class="dropdown-item" href="#series">Séries</a></li>
                                 <li><a class="dropdown-item" href="#doramas">Doramas</a></li>
+                                <li><a class="dropdown-item" href="#sitcoms">Sitcoms</a></li>
+                                <li><a class="dropdown-item" href="#documentarios">Documentários</a></li>
                             </ul>
                         </li>
 
@@ -166,9 +172,11 @@
                             <div class="series-search-control">
                                 <input type="search" class="form-control form-control-lg" id="seriesSearchInput"
                                     placeholder="Qual título você quer calcular?"
+                                    minlength="2" maxlength="80"
                                     aria-label="Buscar um título para calcular sua duração" role="combobox"
                                     aria-autocomplete="list" aria-expanded="false"
                                     aria-controls="seriesSearchSuggestions" aria-haspopup="listbox"
+                                    aria-describedby="seriesSearchStatus"
                                     autocomplete="off">
                                 <div class="series-search-suggestions" id="seriesSearchSuggestions"
                                     role="listbox" aria-label="Resultados da busca" hidden></div>
@@ -245,7 +253,8 @@
                                 </p>
                             </div>
 
-                            <a href="#" class="collection-link text-nowrap">
+                            <a href="pages/catalogo.html?category=series&amp;sort=popular-2026"
+                                class="collection-link text-nowrap">
                                 Ver todas
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -284,7 +293,7 @@
                                         </p>
 
                                         <p class="fw-semibold small mb-0">
-                                            Duração a consultar
+                                            45h
                                         </p>
                                     </div>
 
@@ -320,7 +329,7 @@
                                         </p>
 
                                         <p class="fw-semibold small mb-0">
-                                            Duração a consultar
+                                            50h
                                         </p>
                                     </div>
 
@@ -352,7 +361,7 @@
                                         </p>
 
                                         <p class="fw-semibold small mb-0">
-                                            Duração a consultar
+                                            15h
                                         </p>
                                     </div>
 
@@ -388,7 +397,7 @@
                                         </p>
 
                                         <p class="fw-semibold small mb-0">
-                                            Duração a consultar
+                                            42h
                                         </p>
                                     </div>
 
@@ -405,7 +414,7 @@
                 <!-- COLEÇÃO 2 -->
                 <div class="col">
 
-                    <section class="collection-block">
+                    <section class="collection-block" id="streaming-featured">
 
                         <div class="collection-heading mb-3">
 
@@ -420,7 +429,7 @@
                                 </p>
                             </div>
 
-                            <a href="#" class="collection-link text-nowrap">
+                            <a href="pages/catalogo.html?sort=popular" class="collection-link text-nowrap">
                                 Ver todas
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -454,7 +463,7 @@
                                         </p>
 
                                         <p class="fw-semibold small mb-0">
-                                            Duração a consultar
+                                            45h
                                         </p>
                                     </div>
 
@@ -481,7 +490,7 @@
                                         </p>
 
                                         <p class="fw-semibold small mb-0">
-                                            Duração a consultar
+                                            42h
                                         </p>
                                     </div>
 
@@ -508,7 +517,7 @@
                                         </p>
 
                                         <p class="fw-semibold small mb-0">
-                                            Duração a consultar
+                                            17h
                                         </p>
                                     </div>
 
@@ -535,7 +544,7 @@
                                         </p>
 
                                         <p class="fw-semibold small mb-0">
-                                            Duração a consultar
+                                            15h
                                         </p>
                                     </div>
 
@@ -556,7 +565,7 @@
 
                 <div class="col-12">
 
-                    <section class="collection-block">
+                    <section class="collection-block" id="weekend-marathons">
 
                         <div class="collection-heading mb-3">
 
@@ -571,7 +580,7 @@
                                 </p>
                             </div>
 
-                            <a href="#" class="collection-link text-nowrap">
+                            <a href="pages/catalogo.html?sort=duration-asc" class="collection-link text-nowrap">
                                 Ver todas
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -657,10 +666,6 @@
 
                                     <div class="card-body p-2 p-md-3">
 
-                                        <span class="badge text-bg-secondary mb-2">
-                                            Duração pendente
-                                        </span>
-
                                         <h5 class="card-title fs-6 fw-bold">
                                             Wandinha
                                         </h5>
@@ -670,7 +675,7 @@
                                         </p>
 
                                         <p class="fw-semibold small mb-0">
-                                            Duração a consultar
+                                            15h
                                         </p>
 
                                     </div>
@@ -718,7 +723,7 @@
                                         <span class="badge text-bg-success mb-2">1 dia de maratona</span>
                                         <h5 class="card-title fs-6 fw-bold">Chernobyl</h5>
                                         <p class="small text-body-secondary mb-2">1 temporada · 5 episódios</p>
-                                        <p class="fw-semibold small mb-0">Aproximadamente 5h</p>
+                                        <p class="fw-semibold small mb-0">5h</p>
                                     </div>
                                 </article>
                             </div>
@@ -733,7 +738,7 @@
                                         <span class="badge text-bg-success mb-2">1 dia de maratona</span>
                                         <h5 class="card-title fs-6 fw-bold">O Gambito da Rainha</h5>
                                         <p class="small text-body-secondary mb-2">1 minissérie · 7 episódios</p>
-                                        <p class="fw-semibold small mb-0">Aproximadamente 6h 30min</p>
+                                        <p class="fw-semibold small mb-0">7h</p>
                                     </div>
                                 </article>
                             </div>
@@ -767,7 +772,7 @@
                             </p>
                         </div>
 
-                        <a href="#" class="collection-link text-nowrap">
+                        <a href="pages/catalogo.html?category=dorama" class="collection-link text-nowrap">
                             Ver todos
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -790,7 +795,7 @@
                                     <span class="badge text-bg-danger mb-2">K-Drama</span>
                                     <h5 class="card-title fs-6 fw-bold">Pousando no Amor</h5>
                                     <p class="small text-body-secondary mb-2">1 temporada · 16 episódios</p>
-                                    <p class="fw-semibold small mb-0">Aproximadamente 22h</p>
+                                    <p class="fw-semibold small mb-0">22h</p>
                                 </div>
                             </article>
                         </div>
@@ -805,7 +810,7 @@
                                     <span class="badge text-bg-danger mb-2">K-Drama</span>
                                     <h5 class="card-title fs-6 fw-bold">Pretendente Surpresa</h5>
                                     <p class="small text-body-secondary mb-2">1 temporada · 12 episódios</p>
-                                    <p class="fw-semibold small mb-0">Aproximadamente 12h</p>
+                                    <p class="fw-semibold small mb-0">12h</p>
                                 </div>
                             </article>
                         </div>
@@ -819,7 +824,7 @@
                                     <span class="badge text-bg-danger mb-2">K-Drama</span>
                                     <h5 class="card-title fs-6 fw-bold">Goblin</h5>
                                     <p class="small text-body-secondary mb-2">1 temporada · 16 episódios</p>
-                                    <p class="fw-semibold small mb-0">Aproximadamente 21h</p>
+                                    <p class="fw-semibold small mb-0">21h</p>
                                 </div>
                             </article>
                         </div>
@@ -834,7 +839,7 @@
                                     <span class="badge text-bg-danger mb-2">K-Drama</span>
                                     <h5 class="card-title fs-6 fw-bold">Uma Advogada Extraordinária</h5>
                                     <p class="small text-body-secondary mb-2">1 temporada · 16 episódios</p>
-                                    <p class="fw-semibold small mb-0">Aproximadamente 19h</p>
+                                    <p class="fw-semibold small mb-0">19h</p>
                                 </div>
                             </article>
                         </div>
@@ -848,7 +853,7 @@
                                     <span class="badge text-bg-danger mb-2">K-Drama</span>
                                     <h5 class="card-title fs-6 fw-bold">Itaewon Class</h5>
                                     <p class="small text-body-secondary mb-2">1 temporada · 16 episódios</p>
-                                    <p class="fw-semibold small mb-0">Aproximadamente 18h</p>
+                                    <p class="fw-semibold small mb-0">18h</p>
                                 </div>
                             </article>
                         </div>
@@ -862,7 +867,7 @@
                                     <span class="badge text-bg-danger mb-2">K-Drama</span>
                                     <h5 class="card-title fs-6 fw-bold">Vincenzo</h5>
                                     <p class="small text-body-secondary mb-2">1 temporada · 20 episódios</p>
-                                    <p class="fw-semibold small mb-0">Aproximadamente 26h</p>
+                                    <p class="fw-semibold small mb-0">26h</p>
                                 </div>
                             </article>
                         </div>
@@ -896,7 +901,7 @@
                             </p>
                         </div>
 
-                        <a href="#" class="collection-link text-nowrap">
+                        <a href="pages/catalogo.html?category=anime" class="collection-link text-nowrap">
                             Ver todos
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -919,7 +924,7 @@
                                     <span class="badge text-bg-primary mb-2">Anime</span>
                                     <h5 class="card-title fs-6 fw-bold">Attack on Titan</h5>
                                     <p class="small text-body-secondary mb-2">4 temporadas · 94 episódios</p>
-                                    <p class="fw-semibold small mb-0">Aproximadamente 38h</p>
+                                    <p class="fw-semibold small mb-0">38h</p>
                                 </div>
                             </article>
                         </div>
@@ -933,7 +938,7 @@
                                     <span class="badge text-bg-primary mb-2">Anime</span>
                                     <h5 class="card-title fs-6 fw-bold">Death Note</h5>
                                     <p class="small text-body-secondary mb-2">1 temporada · 37 episódios</p>
-                                    <p class="fw-semibold small mb-0">Aproximadamente 14h</p>
+                                    <p class="fw-semibold small mb-0">14h</p>
                                 </div>
                             </article>
                         </div>
@@ -947,7 +952,7 @@
                                     <span class="badge text-bg-primary mb-2">Anime</span>
                                     <h5 class="card-title fs-6 fw-bold">Demon Slayer</h5>
                                     <p class="small text-body-secondary mb-2">4 temporadas · 63 episódios</p>
-                                    <p class="fw-semibold small mb-0">Aproximadamente 25h</p>
+                                    <p class="fw-semibold small mb-0">25h</p>
                                 </div>
                             </article>
                         </div>
@@ -961,7 +966,7 @@
                                     <span class="badge text-bg-primary mb-2">Anime</span>
                                     <h5 class="card-title fs-6 fw-bold">SPY x FAMILY</h5>
                                     <p class="small text-body-secondary mb-2">3 temporadas · 50 episódios</p>
-                                    <p class="fw-semibold small mb-0">Aproximadamente 20h</p>
+                                    <p class="fw-semibold small mb-0">20h</p>
                                 </div>
                             </article>
                         </div>
@@ -976,7 +981,7 @@
                                     <span class="badge text-bg-primary mb-2">Anime</span>
                                     <h5 class="card-title fs-6 fw-bold">Fullmetal Alchemist: Brotherhood</h5>
                                     <p class="small text-body-secondary mb-2">1 temporada · 64 episódios</p>
-                                    <p class="fw-semibold small mb-0">Aproximadamente 26h</p>
+                                    <p class="fw-semibold small mb-0">26h</p>
                                 </div>
                             </article>
                         </div>
@@ -990,7 +995,7 @@
                                     <span class="badge text-bg-primary mb-2">Anime</span>
                                     <h5 class="card-title fs-6 fw-bold">Jujutsu Kaisen</h5>
                                     <p class="small text-body-secondary mb-2">2 temporadas · 47 episódios</p>
-                                    <p class="fw-semibold small mb-0">Aproximadamente 19h</p>
+                                    <p class="fw-semibold small mb-0">19h</p>
                                 </div>
                             </article>
                         </div>
@@ -1001,6 +1006,66 @@
 
             </div>
 
+        </div>
+
+        <div class="row collection-row">
+            <div class="col-12">
+                <section class="collection-block" id="sitcoms" aria-labelledby="sitcomCollectionHeading">
+                    <div class="collection-heading mb-3">
+                        <div>
+                            <h3 class="h5 fw-bold mb-1" id="sitcomCollectionHeading">Uma boa dose de risadas</h3>
+                            <p class="small text-body-secondary mb-0">
+                                Sitcoms para acompanhar no seu ritmo: séries clássicas e recentes, com personagens
+                                que parecem amigos.
+                            </p>
+                        </div>
+                        <a href="pages/catalogo.html?category=sitcom&amp;sort=popular"
+                            class="collection-link text-nowrap">
+                            Ver todas
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="small text-body-secondary" id="homeSitcomStatus" role="status" aria-live="polite">
+                        Carregando sitcoms...
+                    </p>
+                    <div class="row row-cols-2 row-cols-lg-4 series-grid gy-2" id="homeSitcomCollection"></div>
+                </section>
+            </div>
+        </div>
+
+        <div class="row collection-row">
+            <div class="col-12">
+                <section class="collection-block" id="documentarios" aria-labelledby="documentaryCollectionHeading">
+                    <div class="collection-heading mb-3">
+                        <div>
+                            <h3 class="h5 fw-bold mb-1" id="documentaryCollectionHeading">Documentários para maratonar</h3>
+                            <p class="small text-body-secondary mb-0">
+                                Histórias reais, natureza, esporte e ciência — descubra quanto tempo cada jornada
+                                leva.
+                            </p>
+                        </div>
+                        <a href="pages/catalogo.html?genre=99&amp;sort=popular-2026"
+                            class="collection-link text-nowrap">
+                            Ver todos
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="small text-body-secondary" id="homeDocumentaryStatus" role="status" aria-live="polite">
+                        Carregando documentários...
+                    </p>
+                    <div class="row row-cols-2 row-cols-lg-4 series-grid gy-2" id="homeDocumentaryCollection"></div>
+                </section>
+            </div>
         </div>
 
         </section>
@@ -1019,7 +1084,7 @@
                                 Vamos deixar o site mais útil? 🍿
                             </h1>
                             <p class="text-body-secondary mb-0 mt-2">
-                                Escolha serviços para personalizar suas sugestões.
+                                Escolha seu serviço principal para personalizar suas sugestões.
                             </p>
                         </div>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
@@ -1027,14 +1092,14 @@
 
                     <div class="modal-body">
                         <fieldset class="streaming-fieldset" aria-describedby="streamingHelp">
-                            <legend class="streaming-legend">Em quais serviços você costuma assistir?</legend>
+                            <legend class="streaming-legend">Qual serviço você mais usa?</legend>
                             <p class="small text-body-secondary mb-3" id="streamingHelp">
-                                Selecione todos os que utiliza. Esta etapa é opcional.
+                                Vamos priorizar títulos disponíveis nele. Esta etapa é opcional.
                             </p>
 
                             <div class="streaming-option-grid">
                                 <div class="streaming-option">
-                                    <input class="visually-hidden streaming-option-input" type="checkbox"
+                                    <input class="visually-hidden streaming-option-input" type="radio"
                                         name="streaming" value="Netflix" id="streamingNetflix">
                                     <label class="streaming-option-card" for="streamingNetflix">
                                         <span class="streaming-option-logo-frame" aria-hidden="true">
@@ -1053,7 +1118,7 @@
                                 </div>
 
                                 <div class="streaming-option">
-                                    <input class="visually-hidden streaming-option-input" type="checkbox"
+                                    <input class="visually-hidden streaming-option-input" type="radio"
                                         name="streaming" value="Prime Video" id="streamingPrimeVideo">
                                     <label class="streaming-option-card" for="streamingPrimeVideo">
                                         <span class="streaming-option-logo-frame" aria-hidden="true">
@@ -1072,7 +1137,7 @@
                                 </div>
 
                                 <div class="streaming-option">
-                                    <input class="visually-hidden streaming-option-input" type="checkbox"
+                                    <input class="visually-hidden streaming-option-input" type="radio"
                                         name="streaming" value="Disney+" id="streamingDisney">
                                     <label class="streaming-option-card" for="streamingDisney">
                                         <span class="streaming-option-logo-frame" aria-hidden="true">
@@ -1091,7 +1156,7 @@
                                 </div>
 
                                 <div class="streaming-option">
-                                    <input class="visually-hidden streaming-option-input" type="checkbox"
+                                    <input class="visually-hidden streaming-option-input" type="radio"
                                         name="streaming" value="Max" id="streamingMax">
                                     <label class="streaming-option-card" for="streamingMax">
                                         <span class="streaming-option-logo-frame" aria-hidden="true">
@@ -1212,6 +1277,11 @@
                                 Coleções
                             </a>
                         </li>
+                        <li class="nav-item mb-2">
+                            <a href="pages/catalogo.html" class="nav-link p-0">
+                                Catálogo completo
+                            </a>
+                        </li>
 
                     </ul>
 
@@ -1282,10 +1352,12 @@
 
     <script src="js/api-config.js"></script>
     <script src="js/tmdb-api.js"></script>
+    <script src="js/streaming-providers.js"></script>
     <!-- UI Scripts -->
     <script src="js/ui.js"></script>
     <script src="js/series-search.js"></script>
     <script src="js/series-catalog.js"></script>
+    <script src="js/home-collections.js"></script>
 </body>
 
 </html>

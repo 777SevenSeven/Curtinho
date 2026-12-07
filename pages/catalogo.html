@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Explore séries, animes e doramas. Filtre por gênero e streaming, compare durações e encontre sua próxima maratona.">
+    <title>Catálogo de séries, animes e doramas | CURTINHO</title>
+
+    <script src="../js/theme.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <header class="border-bottom">
+        <nav class="navbar navbar-expand-lg bg-white">
+            <div class="container">
+                <a href="../index.html" class="navbar-brand fw-bold fs-3 logo-cep">CURTINHO</a>
+                <div class="d-flex align-items-center gap-3 ms-auto">
+                    <a class="nav-link" href="../index.html">Início</a>
+                    <button class="theme-toggle" id="themeToggle" type="button"
+                        aria-label="Alternar tema de cores" aria-pressed="false" title="Ativar modo escuro">
+                        <svg class="theme-icon theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="22"
+                            height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+                        </svg>
+                        <svg class="theme-icon theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="22"
+                            height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <circle cx="12" cy="12" r="4" />
+                            <path
+                                d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="catalog-hero py-5">
+            <div class="container">
+                <p class="catalog-eyebrow mb-2">CURTINHO · CATÁLOGO</p>
+                <h1 class="display-5 fw-bold mb-3">Encontre sua próxima maratona</h1>
+                <p class="lead mb-0">
+                    Navegue por séries, animes e doramas. Compare o tempo total, descubra novidades
+                    e filtre pelo seu próximo clima de sofá.
+                </p>
+            </div>
+        </section>
+
+        <div class="container py-4 py-lg-5">
+            <section class="catalog-sitcom-spotlight mb-4" aria-labelledby="sitcomHeading">
+                <div class="catalog-sitcom-copy">
+                    <span class="catalog-sitcom-kicker">UM CLÁSSICO DO CONFORTO</span>
+                    <h2 class="h3 fw-bold mt-2 mb-2" id="sitcomHeading">Sitcoms: episódios curtos, companhia longa.</h2>
+                    <p class="mb-0">
+                        Humor de situação, personagens que viram amigos e histórias perfeitas
+                        para assistir no seu ritmo. Uma categoria com personalidade própria.
+                    </p>
+                </div>
+                <button class="btn btn-primary text-nowrap" id="exploreSitcoms" type="button">
+                    Explorar sitcoms
+                </button>
+            </section>
+
+            <form class="catalog-filters p-3 p-lg-4 mb-4" id="catalogFilters">
+                <div class="catalog-filter-grid">
+                    <div>
+                        <label class="form-label fw-semibold" for="catalogCategory">Categoria</label>
+                        <select class="form-select" id="catalogCategory" name="category">
+                            <option value="all">Tudo</option>
+                            <option value="series">Séries</option>
+                            <option value="anime">Animes</option>
+                            <option value="dorama">Doramas</option>
+                            <option value="sitcom">Sitcoms</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label fw-semibold" for="catalogGenre">Gênero</label>
+                        <select class="form-select" id="catalogGenre" name="genre">
+                            <option value="">Todos os gêneros</option>
+                            <option value="10759">Ação e aventura</option>
+                            <option value="16">Animação</option>
+                            <option value="35">Comédia</option>
+                            <option value="80">Crime</option>
+                            <option value="99">Documentário</option>
+                            <option value="18">Drama</option>
+                            <option value="10751">Família</option>
+                            <option value="9648">Mistério</option>
+                            <option value="10765">Ficção científica e fantasia</option>
+                            <option value="10764">Reality</option>
+                            <option value="10768">Guerra e política</option>
+                            <option value="37">Faroeste</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label fw-semibold" for="catalogProvider">Streaming principal</label>
+                        <select class="form-select" id="catalogProvider" name="provider">
+                            <option value="">Todos os serviços</option>
+                            <option value="8">Netflix</option>
+                            <option value="119">Prime Video</option>
+                            <option value="337">Disney+</option>
+                            <option value="283">Crunchyroll</option>
+                            <option value="15">Hulu</option>
+                            <option value="1899">Max</option>
+                            <option value="350">Apple TV+</option>
+                            <option value="531">Paramount+</option>
+                            <option value="307">Globoplay</option>
+                            <option value="195">Telecine</option>
+                            <option value="11">MUBI</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label fw-semibold" for="catalogSort">Ordenar por</label>
+                        <select class="form-select" id="catalogSort" name="sort">
+                            <option value="popular-2026">Mais populares em 2026</option>
+                            <option value="popular">Mais populares</option>
+                            <option value="recent">Mais recentes</option>
+                            <option value="duration-asc">Menor duração primeiro</option>
+                            <option value="duration-desc">Maior duração primeiro</option>
+                            <option value="name">Título: A–Z</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mt-3">
+                    <p class="catalog-filter-note mb-0" id="catalogSortHelp">
+                        A duração é ordenada globalmente antes da paginação. Títulos sem runtime completo aparecem
+                        ao final.
+                    </p>
+                    <button class="btn btn-outline-secondary btn-sm align-self-start align-self-sm-center"
+                        id="resetCatalogFilters" type="reset">
+                        Limpar filtros
+                    </button>
+                </div>
+            </form>
+
+            <section aria-labelledby="catalogResultsHeading">
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-end gap-2 mb-3">
+                    <div>
+                        <h2 class="h3 fw-bold mb-1" id="catalogResultsHeading">Títulos para descobrir</h2>
+                        <p class="text-body-secondary mb-0" id="catalogStatus" role="status" aria-live="polite">
+                            Carregando catálogo...
+                        </p>
+                    </div>
+                    <p class="catalog-page-status mb-0" id="catalogPageStatus"></p>
+                </div>
+
+                <div class="catalog-grid" id="catalogGrid" aria-busy="true"></div>
+                <div class="catalog-empty text-center py-5" id="catalogEmpty" hidden>
+                    <h3 class="h4">Não encontramos títulos com esses filtros.</h3>
+                    <p class="text-body-secondary mb-0">Experimente outra combinação ou limpe os filtros.</p>
+                </div>
+
+                <nav class="catalog-pagination mt-4" id="catalogPagination" aria-label="Paginação do catálogo"
+                    hidden>
+                    <button class="btn btn-outline-primary" id="catalogPrevious" type="button">
+                        Página anterior
+                    </button>
+                    <span id="catalogPageIndicator" aria-live="polite"></span>
+                    <button class="btn btn-outline-primary" id="catalogNext" type="button">
+                        Próxima página
+                    </button>
+                </nav>
+            </section>
+        </div>
+    </main>
+
+    <footer class="catalog-footer py-4">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between gap-3">
+                <a href="../index.html" class="fw-bold">CURTINHO · Início</a>
+                <div class="tmdb-attribution">
+                    <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer"
+                        aria-label="The Movie Database">
+                        <img src="https://cdn.simpleicons.org/themoviedatabase/01B4E4" alt="TMDB" loading="lazy">
+                    </a>
+                    <div>
+                        <p class="mb-1">Este site utiliza o TMDB e suas APIs, mas não é endossado, certificado nem aprovado pelo TMDB.</p>
+                        <p class="mb-0">Disponibilidade de streaming fornecida pela
+                            <a href="https://www.justwatch.com/" target="_blank" rel="noopener noreferrer">JustWatch</a>
+                            via TMDB.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/api-config.js"></script>
+    <script src="../js/tmdb-api.js"></script>
+    <script src="../js/streaming-providers.js"></script>
+    <script src="../js/series-catalog-page.js"></script>
+</body>
+
+</html>

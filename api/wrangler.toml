@@ -1,10 +1,13 @@
-name = "curtinho-tmdb-proxy"
+name = "curtinho-api"
 main = "worker.mjs"
 compatibility_date = "2026-12-06"
 workers_dev = true
 
 [vars]
-ALLOWED_ORIGINS = "http://127.0.0.1:5500,http://localhost:5500,https://YOUR-GITHUB-USER.github.io"
+ALLOWED_ORIGINS = "http://127.0.0.1:5500,http://localhost:5500,https://777sevenseven.github.io"
+
+[triggers]
+crons = ["*/5 * * * *"]
 
 [[ratelimits]]
 name = "API_RATE_LIMITER"
@@ -13,3 +16,9 @@ namespace_id = "18455931"
   [ratelimits.simple]
   limit = 60
   period = 60
+
+[[d1_databases]]
+binding = "CATALOG_DB"
+database_name = "curtinho-catalog"
+database_id = "7eed3550-f09a-4d72-8e76-dccfbf2b9bbf"
+migrations_dir = "migrations"

@@ -8,11 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!Number.isFinite(minutes) || minutes <= 0) {
             return "Duração indisponível";
         }
-        const hours = Math.floor(minutes / 60);
-        const remainingMinutes = minutes % 60;
-        return remainingMinutes
-            ? `Aproximadamente ${hours}h ${remainingMinutes}min`
-            : `Aproximadamente ${hours}h`;
+        return `${Math.round(minutes / 60)}h`;
     };
 
     const setText = (id, value) => {
@@ -42,11 +38,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const renderProviders = (series) => {
         const container = document.getElementById("seriesProviders");
         const attribution = document.getElementById("seriesProviderAttribution");
+        const providers = window.CurtinhoProviders.list(series.providers);
 
-        if (!series.providers.length) {
+        if (!providers.length) {
             container.textContent = "Nenhum serviço de streaming encontrado para o Brasil.";
         } else {
-            container.replaceChildren(...series.providers.map((provider) => {
+            container.replaceChildren(...providers.map((provider) => {
                 const item = document.createElement(series.providerLink ? "a" : "div");
                 item.className = "series-provider";
                 if (series.providerLink) {
@@ -185,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
             setText(
                 "episodeRuntime",
                 series.averageRuntime
-                    ? `${series.averageRuntime} minutos`
+                    ? `${series.averageRuntime} min`
                     : "Não informado"
             );
             setText("totalDuration", formatDuration(series.estimatedMinutes));
@@ -204,42 +201,44 @@ document.addEventListener("DOMContentLoaded", () => {
             renderProviders(series);
             renderSeasons(series.seasons);
 
-            const totalMinutes = series.estimatedMinutes;
-            const hoursRange = document.getElementById("hoursRange");
-            const hoursInput = document.getElementById("hoursPerDay");
+            const episodesRange = document.getElementById("episodesPerDayRange");
+            const episodesPerDayValue = document.getElementById("episodesPerDayValue");
             const daysResult = document.getElementById("daysResult");
-            const hoursDescription = document.getElementById("hoursDescription");
-            const hasDuration = Number.isFinite(totalMinutes) && totalMinutes > 0;
+            const episodesDescription = document.getElementById("episodesDescription");
+            const hasEpisodes = Number.isInteger(series.episodeCount) && series.episodeCount > 0;
 
-            const calculateWatchTime = (hoursPerDay) => {
-                if (!hasDuration || !Number.isFinite(hoursPerDay) || hoursPerDay <= 0) {
+            const calculateWatchTime = (episodesPerDay) => {
+                if (
+                    !hasEpisodes ||
+                    !Number.isInteger(episodesPerDay) ||
+                    episodesPerDay < Number(episodesRange.min) ||
+                    episodesPerDay > Number(episodesRange.max)
+                ) {
                     return;
                 }
-                const days = Math.ceil(totalMinutes / 60 / hoursPerDay);
+                const days = Math.ceil(series.episodeCount / episodesPerDay);
                 daysResult.textContent = days === 1 ? "1 dia" : `${days} dias`;
-                hoursDescription.textContent =
-                    `Assistindo ${hoursPerDay.toLocaleString("pt-BR")} horas por dia.`;
+                const paceUnit = episodesPerDay === 1 ? "episódio" : "episódios";
+                episodesPerDayValue.textContent = `${episodesPerDay} ${paceUnit} por dia`;
+                episodesRange.setAttribute(
+                    "aria-valuetext",
+                    `${episodesPerDay} ${paceUnit} por dia`
+                );
+                episodesDescription.textContent =
+                    `Considerando ${series.episodeCount} ` +
+                    `${series.episodeCount === 1 ? "episódio" : "episódios"} no total.`;
             };
 
-            hoursRange.disabled = !hasDuration;
-            hoursInput.disabled = !hasDuration;
-            if (hasDuration) {
-                const updateFromInput = (event) => {
-                    const hoursPerDay = Number(event.currentTarget.value);
-                    if (hoursPerDay < 0.5 || hoursPerDay > 12) {
-                        return;
-                    }
-                    hoursRange.value = String(hoursPerDay);
-                    hoursInput.value = String(hoursPerDay);
-                    calculateWatchTime(hoursPerDay);
-                };
-
-                hoursRange.addEventListener("input", updateFromInput);
-                hoursInput.addEventListener("input", updateFromInput);
-                calculateWatchTime(Number(hoursInput.value));
+            episodesRange.disabled = !hasEpisodes;
+            if (hasEpisodes) {
+                episodesRange.addEventListener("input", (event) => {
+                    calculateWatchTime(Number(event.currentTarget.value));
+                });
+                calculateWatchTime(Number(episodesRange.value));
             } else {
                 setText("daysResult", "Indisponível");
-                setText("hoursDescription", "Não há duração para calcular.");
+                episodesPerDayValue.textContent = "Indisponível";
+                setText("episodesDescription", "Não há episódios para calcular.");
             }
 
             statusMessage.hidden = true;

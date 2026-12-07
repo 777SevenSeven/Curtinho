@@ -1,4 +1,4 @@
 window.CURTINHO_API_CONFIG = {
-    apiBaseUrl: "",
+    apiBaseUrl: "https://curtinho-api.andrequeiroz.workers.dev",
     region: "BR"
 };

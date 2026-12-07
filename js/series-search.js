@@ -15,7 +15,169 @@ document.addEventListener("DOMContentLoaded", () => {
     let searchController;
     let detailController;
     let selectedSeriesId = null;
+    let selectedSeriesDetails = null;
     let currentResults = [];
+    let lastSearchQuery = "";
+    let lastSearchResults = [];
+    let catalogShowsById = new Map();
+
+    const minQueryLength = 2;
+    const maxQueryLength = 80;
+    const maxSuggestions = 4;
+
+    const normalizeQuery = (value) => value
+        .normalize("NFC")
+        .replace(/[\u0000-\u001F\u007F]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    const normalizeMatchText = (value) => String(value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase("pt-BR")
+        .replace(/['’‘`]/g, "")
+        .replace(/[^\p{L}\p{N}]+/gu, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    const editDistance = (leftText, rightText) => {
+        const left = Array.from(leftText);
+        const right = Array.from(rightText);
+        let previousRow = Array.from({ length: right.length + 1 }, (_, index) => index);
+
+        for (let leftIndex = 0; leftIndex < left.length; leftIndex += 1) {
+            const currentRow = [leftIndex + 1];
+            for (let rightIndex = 0; rightIndex < right.length; rightIndex += 1) {
+                const substitutionCost = left[leftIndex] === right[rightIndex] ? 0 : 1;
+                currentRow.push(Math.min(
+                    currentRow[rightIndex] + 1,
+                    previousRow[rightIndex + 1] + 1,
+                    previousRow[rightIndex] + substitutionCost
+                ));
+            }
+            previousRow = currentRow;
+        }
+
+        return previousRow[right.length];
+    };
+
+    const getMatchScore = (query, title) => {
+        const normalizedTitle = normalizeMatchText(title || "");
+        if (!normalizedTitle) {
+            return 0;
+        }
+        const queryLength = Array.from(query).length;
+        if (normalizedTitle === query) {
+            return 1;
+        }
+        if (queryLength >= 3 && normalizedTitle.includes(query)) {
+            return 0.95;
+        }
+
+        const queryWords = query.split(" ");
+        const titleWords = normalizedTitle.split(" ");
+        if (queryWords.length > 1) {
+            let firstPosition = -1;
+            let lastPosition = -1;
+            let nextTitlePosition = 0;
+            const wordsAppearInOrder = queryWords.every((word) => {
+                const position = titleWords.indexOf(word, nextTitlePosition);
+                if (position < 0) {
+                    return false;
+                }
+                if (firstPosition < 0) {
+                    firstPosition = position;
+                }
+                lastPosition = position;
+                nextTitlePosition = position + 1;
+                return true;
+            });
+            if (wordsAppearInOrder) {
+                const span = lastPosition - firstPosition + 1;
+                return 0.6 + 0.3 * (queryWords.length / span);
+            }
+        }
+        if (queryLength < 4) {
+            return 0;
+        }
+
+        const longestLength = Math.max(
+            Array.from(query).length,
+            Array.from(normalizedTitle).length
+        );
+        return 1 - editDistance(query, normalizedTitle) / longestLength;
+    };
+
+    const rankResults = (query, results) => {
+        const normalizedQuery = normalizeMatchText(query);
+        const preferredService = window.CurtinhoProviders.getPreferredService();
+        const uniqueResults = [];
+        const seenIds = new Set();
+
+        results.forEach((result) => {
+            if (
+                !result ||
+                !Number.isInteger(result.id) ||
+                result.id <= 0 ||
+                typeof result.title !== "string" ||
+                !result.title.trim() ||
+                seenIds.has(result.id)
+            ) {
+                return;
+            }
+            seenIds.add(result.id);
+            uniqueResults.push(result);
+        });
+
+        return uniqueResults
+            .map((result, index) => {
+                const catalogShow = catalogShowsById.get(result.id);
+                const preferenceBonus = preferredService && catalogShow &&
+                    window.CurtinhoProviders.matchesService(
+                        catalogShow.providers,
+                        preferredService
+                    )
+                    ? 0.1
+                    : 0;
+                return {
+                    result,
+                    index,
+                    score: Math.max(
+                        getMatchScore(normalizedQuery, result.title),
+                        getMatchScore(normalizedQuery, result.originalTitle)
+                    ) + preferenceBonus
+                };
+            })
+            .sort((left, right) => right.score - left.score || left.index - right.index)
+            .slice(0, maxSuggestions)
+            .map(({ result }) => result);
+    };
+
+    const findClosestFeaturedTitle = (query) => {
+        const normalizedQuery = normalizeMatchText(query);
+        if (Array.from(normalizedQuery).length < 4) {
+            return null;
+        }
+
+        const titles = Array.from(document.querySelectorAll(".series-card .card-title"))
+            .filter((title) => {
+                const card = title.closest(".series-card");
+                const column = card?.closest(".col");
+                const section = card?.closest(".collection-block");
+                return !(column || card)?.hidden && !section?.hidden;
+            })
+            .map((title) => title.dataset.fullText || title.textContent.trim());
+        const closest = titles
+            .filter(Boolean)
+            .map((title, index) => ({
+                title,
+                index,
+                score: getMatchScore(normalizedQuery, title)
+            }))
+            .sort((left, right) => right.score - left.score || left.index - right.index)[0];
+
+        return closest && closest.score >= 0.72 ? closest.title : null;
+    };
 
     const setStatus = (message, isError = false) => {
         status.textContent = message;
@@ -29,17 +191,34 @@ document.addEventListener("DOMContentLoaded", () => {
         activeIndex = -1;
     };
 
+    const scrollIntoViewIfNeeded = (element) => {
+        window.requestAnimationFrame(() => {
+            if (element.hidden) {
+                return;
+            }
+
+            const bounds = element.getBoundingClientRect();
+            const viewportPadding = 16;
+            const scrollOffset = bounds.bottom > window.innerHeight - viewportPadding
+                ? bounds.bottom - window.innerHeight + viewportPadding
+                : bounds.top < viewportPadding
+                    ? bounds.top - viewportPadding
+                    : 0;
+
+            if (scrollOffset) {
+                const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                    ? "auto"
+                    : "smooth";
+                window.scrollBy({ top: scrollOffset, behavior });
+            }
+        });
+    };
+
     const formatDuration = (minutes) => {
         if (!Number.isFinite(minutes) || minutes <= 0) {
             return "Duração indisponível";
         }
-
-        const hours = Math.floor(minutes / 60);
-        const remainingMinutes = minutes % 60;
-        if (!remainingMinutes) {
-            return `Aproximadamente ${hours}h`;
-        }
-        return `Aproximadamente ${hours}h ${remainingMinutes}min`;
+        return `${Math.round(minutes / 60)}h`;
     };
 
     const createElement = (tagName, className, text) => {
@@ -80,16 +259,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
         details.append(heading, overview, metadata);
 
-        if (series.primaryProvider) {
+        const availableProviders = window.CurtinhoProviders.list(series.providers);
+        const preferredService = window.CurtinhoProviders.getPreferredService();
+        const preferredProvider = availableProviders.find(
+            (provider) => provider.name === preferredService
+        );
+        const primaryProvider = preferredProvider ||
+            window.CurtinhoProviders.normalize(series.primaryProvider) ||
+            availableProviders[0];
+        if (primaryProvider) {
             const provider = createElement("div", "series-preview-provider");
-            if (series.primaryProvider.logoUrl) {
+            if (primaryProvider.logoUrl) {
                 const logo = createElement("img");
-                logo.src = series.primaryProvider.logoUrl;
+                logo.src = primaryProvider.logoUrl;
                 logo.alt = "";
                 logo.setAttribute("aria-hidden", "true");
                 provider.append(logo);
             }
-            provider.append(createElement("span", "", series.primaryProvider.name));
+            provider.append(createElement("span", "", primaryProvider.name));
             details.append(provider);
         } else {
             details.append(
@@ -106,6 +293,7 @@ document.addEventListener("DOMContentLoaded", () => {
         article.append(poster, details);
         preview.replaceChildren(article);
         preview.hidden = false;
+        scrollIntoViewIfNeeded(preview);
     };
 
     const selectSeries = async (result) => {
@@ -114,12 +302,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         detailController = new AbortController();
         selectedSeriesId = null;
+        selectedSeriesDetails = null;
         submitButton.disabled = true;
         input.value = result.title;
         closeSuggestions();
         setStatus(`Carregando dados de ${result.title}...`);
         preview.replaceChildren(createElement("p", "mb-0", "Carregando prévia..."));
         preview.hidden = false;
+        scrollIntoViewIfNeeded(preview);
 
         try {
             const series = await window.CurtinhoApi.getSeries(
@@ -127,15 +317,19 @@ document.addEventListener("DOMContentLoaded", () => {
                 detailController.signal
             );
             selectedSeriesId = series.id;
+            selectedSeriesDetails = series;
             renderPreview(series);
             submitButton.disabled = false;
             setStatus("");
         } catch (error) {
-            if (error.name === "AbortError") {
+            if (error?.name === "AbortError") {
                 return;
             }
             preview.hidden = true;
-            setStatus(error.message, true);
+            setStatus(
+                error instanceof Error ? error.message : "Não foi possível carregar a prévia.",
+                true
+            );
         }
     };
 
@@ -154,11 +348,12 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const renderResults = (results) => {
-        currentResults = results;
+        const visibleResults = results.slice(0, maxSuggestions);
+        currentResults = visibleResults;
         activeIndex = -1;
         suggestions.replaceChildren();
 
-        if (!results.length) {
+        if (!visibleResults.length) {
             suggestions.append(
                 createElement("div", "series-search-empty", "Nenhuma série encontrada.")
             );
@@ -167,7 +362,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        results.forEach((result, index) => {
+        visibleResults.forEach((result, index) => {
             const option = createElement("button", "series-search-option");
             option.type = "button";
             option.id = `seriesSearchOption-${index}`;
@@ -206,15 +401,34 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             option.append(poster, content);
-            option.addEventListener("click", () => {
-                selectSeries(currentResults[index]);
-            });
+            option.addEventListener("click", () => selectSeries(result));
             suggestions.append(option);
         });
 
         suggestions.hidden = false;
         input.setAttribute("aria-expanded", "true");
+        scrollIntoViewIfNeeded(suggestions);
     };
+
+    document.addEventListener("curtinho:catalog-snapshot-loaded", (event) => {
+        const showsById = event.detail?.showsById;
+        if (!(showsById instanceof Map)) {
+            return;
+        }
+        catalogShowsById = showsById;
+        if (lastSearchResults.length && !suggestions.hidden) {
+            renderResults(rankResults(lastSearchQuery, lastSearchResults));
+        }
+    });
+
+    window.addEventListener("curtinho:streaming-preference-changed", () => {
+        if (lastSearchResults.length && !suggestions.hidden) {
+            renderResults(rankResults(lastSearchQuery, lastSearchResults));
+        }
+        if (selectedSeriesDetails) {
+            renderPreview(selectedSeriesDetails);
+        }
+    });
 
     const search = async (query) => {
         if (searchController) {
@@ -228,41 +442,88 @@ document.addEventListener("DOMContentLoaded", () => {
                 query,
                 searchController.signal
             );
-            renderResults(response.results || []);
-            setStatus("");
+            if (!response || !Array.isArray(response.results)) {
+                throw new Error("A busca retornou uma resposta inválida.");
+            }
+            lastSearchQuery = query;
+            lastSearchResults = response.results;
+            let results = rankResults(query, response.results);
+            let adjustedQuery = "";
+            if (!results.length) {
+                const correctedTitle = findClosestFeaturedTitle(query);
+                if (
+                    correctedTitle &&
+                    normalizeMatchText(correctedTitle) !== normalizeMatchText(query)
+                ) {
+                    setStatus(`Tentando buscar “${correctedTitle}”...`);
+                    const correctedResponse = await window.CurtinhoApi.search(
+                        correctedTitle,
+                        searchController.signal
+                    );
+                    if (!correctedResponse || !Array.isArray(correctedResponse.results)) {
+                        throw new Error("A busca corrigida retornou uma resposta inválida.");
+                    }
+                    lastSearchQuery = correctedTitle;
+                    lastSearchResults = correctedResponse.results;
+                    results = rankResults(correctedTitle, correctedResponse.results);
+                    if (results.length) {
+                        adjustedQuery = correctedTitle;
+                    }
+                }
+            }
+            renderResults(results);
+            setStatus(adjustedQuery ? `Busca ajustada para “${adjustedQuery}”.` : "");
         } catch (error) {
-            if (error.name === "AbortError") {
+            if (error?.name === "AbortError") {
                 return;
             }
             closeSuggestions();
-            setStatus(error.message);
+            setStatus(
+                error instanceof Error ? error.message : "Não foi possível buscar séries.",
+                true
+            );
         }
     };
 
     input.addEventListener("input", () => {
         window.clearTimeout(searchTimer);
+        if (searchController) {
+            searchController.abort();
+        }
         if (detailController) {
             detailController.abort();
         }
+        closeSuggestions();
+        suggestions.replaceChildren();
+        currentResults = [];
         selectedSeriesId = null;
         submitButton.disabled = true;
         preview.hidden = true;
         preview.replaceChildren();
 
-        const query = input.value.trim();
-        if (query.length < 2) {
-            closeSuggestions();
+        const query = normalizeQuery(input.value);
+        const queryLength = Array.from(query).length;
+        if (queryLength < minQueryLength) {
             setStatus("");
             return;
         }
 
+        if (queryLength > maxQueryLength) {
+            setStatus(`Digite no máximo ${maxQueryLength} caracteres.`, true);
+            return;
+        }
+
+        if (Array.from(normalizeMatchText(query)).length < minQueryLength) {
+            setStatus("Digite ao menos duas letras ou números para buscar.", true);
+            return;
+        }
+
         if (!window.CurtinhoApi?.isConfigured) {
-            closeSuggestions();
             setStatus("A busca online ainda não foi configurada.", true);
             return;
         }
 
-        searchTimer = window.setTimeout(() => search(query), 300);
+        searchTimer = window.setTimeout(() => search(query), 450);
     });
 
     input.addEventListener("keydown", (event) => {

@@ -134,6 +134,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const declineInput = document.getElementById("naoInformar");
 
     const onboardingKey = "cep_onboarding_completed";
+    const savedService = window.CurtinhoProviders.getPreferredService();
+    const savedInput = streamingInputs.find((input) => input.value === savedService);
+    if (savedInput) {
+        savedInput.checked = true;
+    }
 
     streamingInputs.forEach((input) => {
         input.addEventListener("change", () => {
@@ -161,15 +166,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         event.preventDefault();
 
-        const selectedServices = Array.from(
-            document.querySelectorAll('input[name="streaming"]:checked')
-        ).map(input => input.value);
-
-        const naoInformar = declineInput.checked;
+        const selectedService = streamingInputs.find((input) => input.checked)?.value || "";
+        const declined = declineInput.checked;
 
         const preferences = {
-            services: naoInformar ? [] : selectedServices,
-            declined: naoInformar
+            service: declined ? "" : selectedService,
+            declined
         };
 
         localStorage.setItem(
@@ -180,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
         localStorage.setItem(onboardingKey, "true");
 
         onboardingModal.hide();
-
+        window.dispatchEvent(new Event("curtinho:streaming-preference-changed"));
     });
 
     // Se o usuário fechar o modal, ele também não será exibido novamente

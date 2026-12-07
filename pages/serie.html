@@ -118,8 +118,17 @@
             font-size: .9rem;
         }
 
-        .calculator-input {
-            max-width: 130px;
+        .calculator-pace-value {
+            min-width: 10rem;
+            padding: .5rem .75rem;
+            color: var(--color-text);
+            background-color: var(--color-surface-hover);
+            border: 1px solid var(--color-outline);
+            border-radius: 999px;
+            font-size: .85rem;
+            font-weight: 700;
+            text-align: center;
+            white-space: nowrap;
         }
 
         .calculator-result {
@@ -306,8 +315,8 @@
                 </h2>
 
                 <p class="section-subtitle mb-0">
-                    Ajuste sua disponibilidade diária e descubra
-                    quando terminaria a série.
+                    Escolha quantos episódios assistir por dia para estimar
+                    em quantos dias você termina a série.
                 </p>
 
             </div>
@@ -315,12 +324,12 @@
 
             <div class="row g-4 align-items-end">
 
-                <!-- Controle de horas -->
+                <!-- Ritmo por episódios -->
 
                 <div class="col-12 col-md-6">
 
-                    <label for="hoursPerDay" class="calculator-label mb-2">
-                        Quantas horas por dia você pode assistir?
+                    <label for="episodesPerDayRange" class="calculator-label mb-2">
+                        Quantos episódios por dia você pretende assistir?
                     </label>
 
                     <div class="d-flex align-items-center gap-3">
@@ -328,31 +337,21 @@
                         <input
                             type="range"
                             class="form-range flex-grow-1"
-                            id="hoursRange"
-                            min="0.5"
-                            max="12"
-                            step="0.5"
-                            value="2"
+                            id="episodesPerDayRange"
+                            min="1"
+                            max="10"
+                            step="1"
+                            value="1"
+                            aria-describedby="episodesPerDayValue"
                         >
 
-                        <div class="input-group calculator-input">
-                            <input
-                                type="number"
-                                class="form-control"
-                                id="hoursPerDay"
-                                min="0.5"
-                                max="12"
-                                step="0.5"
-                                value="2"
-                            >
-                            <span class="input-group-text">h</span>
-                        </div>
+                        <output
+                            class="calculator-pace-value"
+                            id="episodesPerDayValue"
+                            for="episodesPerDayRange"
+                        >1 episódio por dia</output>
 
                     </div>
-
-                    <small class="text-secondary">
-                        Considere seu tempo livre por dia.
-                    </small>
 
                 </div>
 
@@ -364,15 +363,15 @@
                     <div class="calculator-result">
 
                         <span class="result-description">
-                            Você terminaria em aproximadamente:
+                            Estimativa no ritmo selecionado:
                         </span>
 
-                        <div class="result-number" id="daysResult">
+                        <div class="result-number" id="daysResult" role="status" aria-live="polite" aria-atomic="true">
                             —
                         </div>
 
-                        <span class="result-description" id="hoursDescription">
-                            Carregando duração...
+                        <span class="result-description" id="episodesDescription">
+                            Carregando episódios...
                         </span>
 
                     </div>
@@ -419,7 +418,7 @@
 
             <p class="small text-secondary mt-3 mb-0">
                 <i class="bi bi-info-circle"></i>
-                Estimativa baseada na duração média dos episódios informada pelo TMDB.
+                A duração total soma os runtimes disponíveis no TMDB; episódios sem duração não entram no cálculo.
                 O tempo real pode variar.
             </p>
 
@@ -542,6 +541,7 @@
 
     <script src="../js/api-config.js"></script>
     <script src="../js/tmdb-api.js"></script>
+    <script src="../js/streaming-providers.js"></script>
     <script src="../js/series-detail.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
